@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>3D Carousel Cards</title>
+  <style>
+    body {
+      /* margin: 0; */
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(90deg, #0b0520, #2b18ff);
+      font-family: Arial, sans-serif;
+    }
+
+    /* Scene container to hold perspective */
+    .stage {
+        position: relative;
+      width: 900px;
+      height: 500px;
+      perspective: 1000px; /* Adds depth */
+    }
+
+    /* Rotating carousel container */
+    .carousel {
+      width: 240px;
+      height: 340px;
+
+      position: relative;
+      top: 15%;
+      left: 30%;
+      transform-style: preserve-3d;
+      animation: spin 15s linear infinite;
+    }
+
+    /* Each card wrapper (positioned in 3D space) */
+    .item {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 240px;
+      height: 340px;
+      transform-style: preserve-3d;
+    }
+
+    /* Card face design */
+    .card {
+      width: 240px;
+      height: 340px;
+      background: white;
+      border-radius: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 5rem;
+      font-weight: bold;
+      color: #111;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+    }
+
+    /* Keyframes for rotation */
+    @keyframes spin {
+      from { transform: rotateY(0deg); }
+      to   { transform: rotateY(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="carousel">
+      <!-- Each .item is rotated around Y-axis and pushed outwards -->
+      <div class="item" style="transform: rotateY(0deg) translateZ(400px);">
+        <div class="card">1</div>
+      </div>
+      <div class="item" style="transform: rotateY(45deg) translateZ(400px);">
+        <div class="card">2</div>
+      </div>
+      <div class="item" style="transform: rotateY(90deg) translateZ(400px);">
+        <div class="card">3</div>
+      </div>
+      <div class="item" style="transform: rotateY(135deg) translateZ(400px);">
+        <div class="card">4</div>
+      </div>
+      <div class="item" style="transform: rotateY(180deg) translateZ(400px);">
+        <div class="card">5</div>
+      </div>
+      <div class="item" style="transform: rotateY(225deg) translateZ(400px);">
+        <div class="card">6</div>
+      </div>
+      <div class="item" style="transform: rotateY(270deg) translateZ(400px);">
+        <div class="card">7</div>
+      </div>
+      <div class="item" style="transform: rotateY(315deg) translateZ(400px);">
+        <div class="card">8</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

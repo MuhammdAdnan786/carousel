@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>3D Carousel Cards</title>
+  <style>
+    :root{
+      --card-w: 240px;
+      --card-h: 340px;
+      --radius: 420px;       /* distance from center (translateZ) */
+      --cards: 8;            /* number of cards */
+      --spin-time: 18s;
+    }
+
+    /* Reset + page layout */
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      background: linear-gradient(90deg,#0b0520 0%, #14103b 50%, #2b18ff 100%);
+      font-family: Inter, system-ui, "Segoe UI", Roboto, sans-serif;
+      color:#fff;
+    }
+
+    /* Stage that hosts the 3D scene */
+    .stage{
+      width: min(80vw, 900px);
+      height: min(80vh, 600px);
+      display:grid;
+      place-items:center;
+      perspective: 1200px;
+      -webkit-perspective: 1200px;
+    }
+
+    /* Container is the rotating object (preserve-3d so children keep their 3D transforms) */
+    .container{
+      width: var(--card-w);
+      height: var(--card-h);
+      position: relative;
+      transform-style: preserve-3d;
+      animation: spin var(--spin-time) linear infinite;
+    }
+
+    /* Individual slot that will be rotated around Y and pushed outwards by translateZ.
+       --i is the index (0..7). */
+    .slot{
+      position: absolute;
+      inset: 0; /* top:0; right:0; bottom:0; left:0 */
+      transform-style: preserve-3d;
+      /* rotate each slot around Y by index * (360 / --cards) and push out on Z */
+      transform: rotateY(calc(var(--i) * (360deg / var(--cards)))) translateZ(var(--radius));
+      transition: transform 600ms ease;
+      display: grid;
+      place-items:center;
+    }
+
+    /* The actual card face */
+    .card{
+      width: var(--card-w);
+      height: var(--card-h);
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(245,245,255,0.95));
+      color: #111;
+      display:grid;
+      place-items:center;
+      font-size: 4rem;
+      font-weight: 700;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+      text-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      border: 1px solid rgba(0,0,0,0.06);
+      transform: translateZ(0); /* creates its own stacking context for crispness */
+      cursor: pointer;
+    }
+
+    /* subtle card decoration for visual interest */
+    .card::after{
+      content: "";
+      position:absolute;
+      inset:0;
+      border-radius:inherit;
+      pointer-events:none;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.02));
+      mix-blend-mode: overlay;
+    }
+
+    /* Hover: pop the card forward slightly and pause the spin by stopping animation */
+    .card:hover{
+      transform: translateZ(30px) scale(1.03);
+      transition: transform 300ms cubic-bezier(.2,.9,.3,1);
+    }
+    .stage:hover .container{ animation-play-state: paused; }
+
+    /* pacing & responsiveness */
+    @media (max-width:900px){
+      :root{ --card-w: 200px; --card-h: 300px; --radius: 320px; }
+    }
+    @media (max-width:480px){
+      :root{ --card-w: 160px; --card-h: 240px; --radius: 220px; --spin-time: 24s; }
+      .card{ font-size: 2.6rem; }
+    }
+
+    /* rotate the whole container */
+    @keyframes spin {
+      from{ transform: rotateY(0deg); }
+      to  { transform: rotateY(360deg); }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="stage" aria-hidden="false">
+    <div class="container" role="list">
+      <!-- Create 8 slots. The --i custom property positions each card around the circle.
+           Change the count and --cards variable to use a different number of cards. -->
+      <div class="slot" style="--i:0"><div class="card">1</div></div>
+      <div class="slot" style="--i:1"><div class="card">2</div></div>
+      <div class="slot" style="--i:2"><div class="card">3</div></div>
+      <div class="slot" style="--i:3"><div class="card">4</div></div>
+      <div class="slot" style="--i:4"><div class="card">5</div></div>
+      <div class="slot" style="--i:5"><div class="card">6</div></div>
+      <div class="slot" style="--i:6"><div class="card">7</div></div>
+      <div class="slot" style="--i:7"><div class="card">8</div></div>
+    </div>
+  </div>
+</body>
+</html>
